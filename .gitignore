@@ -1,0 +1,24 @@
+# Ambientes virtuais e Python
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Variáveis de ambiente
+.env
+
+# Dados e bancos locais
+data/raw/*.csv
+data/processed/*.db
+data/processed/*.sqlite
+data/processed/*.csv
+
+# IDEs e Sistema Operacional
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
