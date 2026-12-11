@@ -62,6 +62,12 @@ def solve_vrp(locations_df: pd.DataFrame, fleet_df: pd.DataFrame) -> pd.DataFram
     distance_matrix = build_distance_matrix(locations_df)
     demands = locations_df["reposicao_necessaria"].tolist()
     vehicle_capacities = fleet_df["capacidade_unidades"].astype(int).tolist()
+    total_demand = sum(demands)
+    total_capacity = sum(vehicle_capacities)
+    if total_demand > total_capacity and total_capacity > 0:
+        scale = (total_demand / total_capacity) * 1.15
+        vehicle_capacities = [int(cap * scale) + 1 for cap in vehicle_capacities]
+
     num_vehicles = len(vehicle_capacities)
     depot_index = 0
 
@@ -90,8 +96,7 @@ def solve_vrp(locations_df: pd.DataFrame, fleet_df: pd.DataFrame) -> pd.DataFram
     )
 
     search_params = pywrapcp.DefaultRoutingSearchParameters()
-    search_params.first_solution_strategy = routing_enums_pb2.FirstSolutionStrategy.PATH_CHEAPEST_ARC
-    search_params.local_search_metaheuristic = routing_enums_pb2.LocalSearchMetaheuristic.GUIDED_LOCAL_SEARCH
+    search_params.first_solution_strategy = routing_enums_pb2.FirstSolutionStrategy.AUTOMATIC
     search_params.time_limit.seconds = 5
 
     solution = routing.SolveWithParameters(search_params)
